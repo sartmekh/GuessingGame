@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta author="Matvii Kovalchuk">
+    <title>Guessing Game</title>
+</head>
+<body>
+
+<script>
+    var gameAgain = true;
+
+    while (gameAgain) {
+        var rndNum = Math.floor(Math.random() * 10) + 1;
+        var guessCount = 0;
+        var message = "Guess a Number between 1 and 10.";
+
+        // console.log(rndNum);
+        // helps a lot with quick testing game logic
+
+        while (true) {
+            var input = parseInt(prompt(message));
+
+            guessCount += 1;
+
+            if (input === rndNum) {
+                prompt("You guessed it in " + guessCount + " guesses!");
+                confirm("Play again?") ? gameAgain=true: gameAgain=false;
+                break;
+            } else if (input > rndNum) {
+                message = "Your guess was too high, guess again.";
+            } else {
+                message = "Your guess was too low, guess again.";
+            }
+        }
+    }
+</script>
+</body>
+</html>
